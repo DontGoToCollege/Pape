@@ -27,7 +27,7 @@ if (-not (Test-Path $dotnet)) { $dotnet = "dotnet" }
 Write-Host "Publishing Pape $version (Release, win-x64, self-contained, single file)..." -ForegroundColor Cyan
 if (Test-Path $out) { Remove-Item $out -Recurse -Force }
 & $dotnet publish $proj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true `
-    -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o $out --nologo
+    -p:IncludeNativeLibrariesForSelfExtract=true -o $out --nologo  # not compressed: that unpacks every assembly into RAM at start
 if ($LASTEXITCODE -ne 0) { throw "publish failed" }
 $exe = Join-Path $out "$name.exe"
 

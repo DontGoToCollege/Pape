@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.1 (2026-11-28)
+
+- Uses less memory: about 35 MB less for Pape itself (the wallpaper's browser engine is unchanged). The exe is no
+  longer compressed, so the download is bigger (about 140 MB instead of 63 MB).
+
 ## 0.6.0 (2026-11-18)
 
 Phase 2, step 5: **puppet animation**.
