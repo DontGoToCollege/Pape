@@ -15,5 +15,6 @@
   image.click();
   await sleep(400);
   if (!document.querySelector('#panel .props')) throw new Error('properties panel missing');
+  if (!document.getElementById('brandVer').textContent) throw new Error('no version by the name');
   return JSON.stringify({ cards: cards.length, errors: window.__errors || [] });
 })()

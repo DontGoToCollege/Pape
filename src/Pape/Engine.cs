@@ -962,7 +962,7 @@ sealed class Engine : ApplicationContext
         try
         {
             for (var i = 0; i < 150 && !_uiReady; i++) await Task.Delay(100);
-            Check(_uiReady, "library window loaded");
+            Check(_uiReady && _ui!.Text == AppInfo.Title, $"library window loaded, titled {_ui?.Text}");
             Check(_items.Count == 3, $"library found {_items.Count} wallpapers (expected 3)");
             var probe = await _ui!.EvalPromiseAsync(WebHost.ReadResource("smoke.js"));
             Check(probe.ok, "library window clicks through every tab: " + probe.result);

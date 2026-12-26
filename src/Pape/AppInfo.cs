@@ -3,6 +3,7 @@ namespace Pape;
 static class AppInfo
 {
     public const string Name = "Pape";
+    public static string Title => $"{Name} {Version}";
     /// <summary>Data folder beside the exe.</summary>
     public const string DataFolder = "Pape-Data";
     /// <summary>Folder under %LOCALAPPDATA%, used only when the exe's own folder is read-only.</summary>

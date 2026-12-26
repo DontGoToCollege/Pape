@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.2 (2026-12-26)
+
+- The version shows in the window title and by the name at the top of the window.
+
 ## 0.6.1 (2026-11-28)
 
 - Uses less memory: about 35 MB less for Pape itself (the wallpaper's browser engine is unchanged). The exe is no

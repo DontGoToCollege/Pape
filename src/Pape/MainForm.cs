@@ -21,7 +21,7 @@ sealed class MainForm : Form
     {
         _engine = engine;
         _page = page;
-        Text = AppInfo.Name;
+        Text = AppInfo.Title;
         Icon = Engine.AppIcon(false);
         BackColor = Color.FromArgb(0x10, 0x14, 0x1b);
         _web.DefaultBackgroundColor = BackColor;

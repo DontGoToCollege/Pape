@@ -1,7 +1,7 @@
 // Pape library window. Talks to the program (Engine.cs) through chrome.webview messages:
 //   in:  state {config, items, displays, ...}, status {...}, folder {path}, nav {page}
 //   out: ready, config {config}, rescan, cmd {name, arg}, pickFolder, open {path}, devtools {display}, reset
-const VERSION='0.6.1';
+const VERSION='0.6.2';
 
 const wv = window.chrome && window.chrome.webview;
 const send = m => wv && wv.postMessage(m);
@@ -45,6 +45,7 @@ function onMessage(m) {
   if (m.type === 'state') {
     cfg = m.config; items = m.items; displays = m.displays;
     info = { version: m.version, dataDir: m.dataDir, weInstall: m.weInstall };
+    document.getElementById('brandVer').textContent = m.version;
     byId = new Map(items.map(i => [i.id, i]));
     if (!displays.some(d => d.key === curDisp)) curDisp = (displays.find(d => d.primary) || displays[0] || {}).key;
     document.documentElement.dataset.theme = cfg.settings?.theme || 'slate';
